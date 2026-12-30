@@ -1,16 +1,20 @@
 ---
-title: 我给 Minecraft 的原版地图加了个「回家」功能
+title: 给原版地图加了缩放，顺便做了个导航
 date: 2026-12-31 00:49:00
+updated: 2026-12-31 00:56:19
 tags:
   - Minecraft
   - Forge
   - Mod 开发
 categories: 游戏
-description: Vanilla Map Expanded 是我为 Minecraft Java 版 1.20.1 做的原版地图增强模组。拿起纸地图，放大河湾、标记目的地，再跟着家门口的旗帜回家。附实机演示和 Forge 下载。
+description: 我做了个 Forge 1.20.1 的 Mod，叫 Vanilla Map Expanded。手里的原版地图可以缩放、标点，还能选一面旗帜当目的地。
 ---
-在湖中央盖了间小屋，出门砍了趟树，回来的时候却发现，每个河湾看着都像自己家门口。你会按 F3 记下坐标，还是在屋顶垒一根特别高的泥土柱？
 
-我选了第三种办法，在屋顶插一面红旗，让手里的纸地图告诉我离家还有多远。这就是我做的 **Vanilla Map Expanded（原版地图增强）**。
+宣传片里那间小木屋，连底下的木平台算上也就 15 格宽。原版地图扩到最大，横着 16 格才画一个像素。
+
+也就是说，**我家还没地图上那面旗子大。**
+
+最近做了个 Forge 1.20.1 的 Mod，叫 **Vanilla Map Expanded**。现在想找我家，拿着原来的地图，按住 Alt 滚两下滚轮就能看清了。
 
 <!-- more -->
 
@@ -19,7 +23,6 @@ description: Vanilla Map Expanded 是我为 Minecraft Java 版 1.20.1 做的原�
 <div class="vme-journal">
   <div class="vme-cover">
     <a class="vme-scene" href="/img/vanilla-map-expanded/lake.webp" data-fancybox="vme" target="_blank" rel="noopener"><img src="/img/vanilla-map-expanded/lake.webp" width="1600" height="900" alt="晚霞映在湖面上，木屋屋顶的红旗就在烟囱旁边"></a>
-    <div class="vme-edition">FIELD NOTES　/　01</div>
     <div class="vme-identity"><span class="vme-icon" aria-hidden="true"></span><div><div class="vme-name">Vanilla Map <span>Expanded</span></div><div class="vme-meta">MC 1.20.1 · Forge · 0.5.3 Beta</div></div></div>
   </div>
   <div class="vme-actions">
@@ -27,36 +30,34 @@ description: Vanilla Map Expanded 是我为 Minecraft Java 版 1.20.1 做的原�
     <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded/releases/tag/v0.5.3" target="_blank" rel="noopener">发布说明 ↗</a>
     <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded" target="_blank" rel="noopener">源码 ↗</a>
   </div>
-  <p>我很喜欢原版地图举起来会挡住视线的那个动作。赶路时看风景，到了岔路口停下来，低头翻一下地图，认准方向再走。所以我把缩放、标点和导航都做在了原来的地图上。收起地图，屏幕角落也就清清爽爽了。</p>
+  <p>给它剪了个宣传片，一共 24 秒。光是最后绕着房子飞的那两秒就重录了好几遍，第一版卡得跟放 PPT 一样。</p>
   <figure>
     <video width="1920" height="1080" controls playsinline preload="none" poster="/img/vanilla-map-expanded/cover.jpg" aria-label="Vanilla Map Expanded 英文实机演示，24 秒，无对白" onplay="const b=document.getElementById('bgm-player');if(b&amp;&amp;!b.muted){b.muted=true;const done=()=>{b.muted=false;this.removeEventListener('pause',done);document.removeEventListener('pjax:send',done)};this.addEventListener('pause',done);document.addEventListener('pjax:send',done)}"><source src="/img/vanilla-map-expanded/trailer.mp4" type="video/mp4"></video>
-    <figcaption><b>24 秒实机演示</b>从湖边出发，在地图上标个点，再跟着红旗回家。<a href="/img/vanilla-map-expanded/trailer.mp4" target="_blank" rel="noopener" style="display:inline">单独打开视频</a></figcaption>
+    <figcaption>片子里用的光影是 Sildur’s Vibrant v1.31 Medium。<a href="/img/vanilla-map-expanded/trailer.mp4" target="_blank" rel="noopener" style="display:inline">单独打开视频</a></figcaption>
   </figure>
-  <h2 id="home"><i>01</i>出门前，先给家起个名字</h2>
-  <p>准备一张普通的原版地图，再拿一面旗帜，在铁砧上把它改名叫 <strong>Home</strong>。把旗帜插在家门口，拿着地图对它点一下右键。看到地图上多了个同色的标记，就可以放心出门了。</p>
-  <p>片子里我把红旗插在了湖心小屋的屋顶。另一面蓝旗留给了远处的据点。给旗帜起个好记的名字，后面选目的地的时候就不用猜哪一串坐标才是家了。</p>
-  <h2 id="zoom"><i>02</i>沿河走，拉近看看岔路</h2>
-  <p>拿着地图按住 <kbd>Alt</kbd> 滚动鼠标滚轮，就能在小路和整段海岸线之间切换。想看看自己走了多远，按住 <kbd>V</kbd> 看全图，松手就回到刚才的比例。习惯用键盘的话，<kbd>[</kbd> 和 <kbd>]</kbd> 也能缩放。</p>
-  <div class="vme-note"><strong>想把更远的地方也画进去？</strong> 滚轮只管看多近。要扩大地图能记录的范围，把已经扩到原版上限的地图和纸放进制图台，再扩一次。默认最大范围是 4096 × 4096 格，没去过的地方依然要自己走一趟。</div>
-  <h2 id="pin"><i>03</i>看到好地方，顺手标个点</h2>
-  <p>比如上次沿河走的时候，看中了一片适合盖码头的空地。这次带齐木头，按 <kbd>M</kbd> 展开地图，按住左键拖动，滚轮放大，再对着<strong>已经探索过的那块地</strong>点右键。</p>
-  <figure><a href="/img/vanilla-map-expanded/pin.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/pin.webp" width="1600" height="900" loading="lazy" alt="展开的地图上，光标移到了东北方向的一处河湾，旁边显示坐标"></a><figcaption><b>选位置</b>右上角是这趟要去的地方，下面的红色标记是家。点图片可以放大看。</figcaption></figure>
-  <p>关掉大地图，低头看手里的纸地图。转身让白箭头对准虚线，向前走，看着距离一点点变小。快到地方时，临时导航会自动结束。</p>
-  <div class="vme-note">虚线指的是<strong>直线方向</strong>。要是它指向湖对面，记得带船，地图可不会帮你修桥。</div>
-  <h2 id="return"><i>04</i>天快黑了，按 G 回家</h2>
-  <p>拿着地图按 <kbd>G</kbd>，从旗帜列表里选中 <strong>Home</strong>。这次要认的是红旗和距离。要是家已经跑到纸面外面去了，沿着地图边缘的箭头走就好。</p>
-  <figure><a href="/img/vanilla-map-expanded/banner.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/banner.webp" width="1600" height="900" loading="lazy" alt="旗帜列表里有红色的 Home 和另一面蓝旗"></a><figcaption><b>选旗帜</b>离家还有 57 格。选第一行的 Home，掉头返航。</figcaption></figure>
+  <h2 id="zoom">拿在手里和挂在墙上</h2>
+  <p>照常做一张地图，拿在手上就能用。<kbd>Alt</kbd> 加滚轮调比例，<kbd>[</kbd> 和 <kbd>]</kbd> 也行。想瞄一眼全图就按住 <kbd>V</kbd>，松开还是刚才的大小。</p>
+  <p>挂墙上那张也能调。潜行时右键展示框就能切换比例，平时右键还是旋转。这样家里可以挂着整个湖的全景，出门带的副本就只看家附近这一小块，两边互不影响。</p>
+  <p>要是走到地图外面了，那还是得去找制图台。原版扩满以后还能再加一次纸，默认最大能画到 4096 × 4096 格。没探索过的地方照样是空的。</p>
+  <h2 id="pin">地图上那条虚线</h2>
+  <p>仔细看片子的话，去的时候有条虚线，回来的时候就没了。两次用的其实是不同的标记。</p>
+  <p>去的时候我按 <kbd>M</kbd> 打开地图，在右上角点了一下右键。这里可以按住左键拖动，滚轮缩放。只要是已经探过的地方，都可以临时标个点。</p>
+  <figure><a href="/img/vanilla-map-expanded/pin.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/pin.webp" width="1600" height="900" loading="lazy" alt="展开的地图上，光标移到了东北方向的一处河湾，旁边显示坐标"></a><figcaption>鼠标指的地方就是这趟要去的位置。下面那个红点是家。</figcaption></figure>
+  <p>关掉界面，手里的地图上就会多一条从自己连到目标的虚线。转个身，让白箭头对准虚线，顺着走就行了。快到的时候标记会自己消失。至于中间隔着一座山还是一片海，它就不管了。</p>
+  <p id="home"><span id="return"></span>回去的时候我用的是屋顶那面红旗。原版 Java 版就可以拿地图右键旗帜，把它记在地图上。我给这个功能加了个列表，拿着地图按 <kbd>G</kbd> 就能选要去哪一面旗。太远看不见的话，地图边上会有箭头指路。</p>
+  <figure><a href="/img/vanilla-map-expanded/banner.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/banner.webp" width="1600" height="900" loading="lazy" alt="旗帜列表里有红色的 Home 和另一面蓝旗"></a><figcaption>红旗在铁砧上改过名，所以这里显示 Home。蓝旗没改名，后面跟着一串坐标。</figcaption></figure>
   <div class="vme-pair">
-    <figure><a href="/img/vanilla-map-expanded/outbound.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/outbound.webp" width="1600" height="900" loading="lazy" alt="去程白箭头沿着虚线指向右上方的临时目的地"></a><figcaption><b>去程</b>临时标点，跟着虚线走。</figcaption></figure>
-    <figure><a href="/img/vanilla-map-expanded/return.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/return.webp" width="1600" height="900" loading="lazy" alt="返航时箭头朝向地图下方的 Home 红旗，距离还剩 46 格"></a><figcaption><b>返程</b>认准红旗，还剩 46 格。</figcaption></figure>
+    <figure><a href="/img/vanilla-map-expanded/outbound.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/outbound.webp" width="1600" height="900" loading="lazy" alt="去程白箭头沿着虚线指向右上方的临时目的地"></a><figcaption>临时标的点，在右上角。</figcaption></figure>
+    <figure><a href="/img/vanilla-map-expanded/return.webp" target="_blank" rel="noopener" data-fancybox="vme"><img src="/img/vanilla-map-expanded/return.webp" width="1600" height="900" loading="lazy" alt="返航时箭头朝向地图下方的 Home 红旗，距离还剩 46 格"></a><figcaption>选中 Home，离家还有 46 格。</figcaption></figure>
   </div>
-  <p>回家以后，还可以复制一张地图，挂在墙上看全景。潜行时右键展示框就能单独调它的比例。出门带的那份尽管放大，家里的地图墙照样能看到整个湖。</p>
-  <h2 id="install"><i>05</i>装进你的世界</h2>
-  <p><strong>单人游戏</strong>　准备好 Minecraft Java 版 1.20.1、Forge 47.3.0 或更高的同版本构建，以及 Java 17。下载 <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded/releases/download/v0.5.3/vanillamapplus-0.5.3.jar" download>vanillamapplus-0.5.3.jar</a>，放进这个游戏实例的 <code>mods</code> 文件夹。文件名沿用了开发时的名字。</p>
-  <p><strong>和朋友联机</strong>　服务端和每位玩家都装同一版本。想让朋友看到同一张地图的内容，记得提前复制。两个人在同一个地方各开一张新地图，地图编号很可能不一样。</p>
-  <p>临时标点默认只有自己能看见。想在队里分享，可以给服务端和客户端都装上对应版本的 FTB Teams、FTB Library 和 Architectury API，并在服务端启用队伍联动。加入同一支正式队伍后，在 <kbd>M</kbd> 面板设好目的地，点「分享队伍」。队友要在对应维度，身上也要带着同一编号的地图副本。</p>
-  <p>目前是 <strong>0.5.3 Beta</strong>。老存档升级前记得备份，双人「对局域网开放」还没完成验证。如果你在自己的世界里碰到了问题，欢迎带上模组版本、复现步骤和日志来 <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded/issues" target="_blank" rel="noopener">GitHub 留言</a>。</p>
-  <p>最后有点好奇，你会给地图上的第一面旗起什么名字？</p>
-  <div class="vme-end">模组作者 FrostLeafKEE · LGPL-3.0-only<br>实机拍摄使用 Sildur’s Vibrant Shaders v1.31 Medium，游玩无需安装光影。<br>宣传片的方块转场和纸纹改编自 <a href="https://github.com/qianqiucn/Chiakis-video-skill/releases/tag/library" target="_blank" rel="noopener">Chiaki 素材库</a>（mg/028、texture/114），经调色、取帧和变速处理，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可。</div>
+  <p>第一遍录的时候，光顾着调镜头怎么走，忘了调人物朝向。结果人往右上角走，白箭头朝下，愣是倒着走了一路。</p>
+  <h2 id="install">安装和联机</h2>
+  <p><strong>Minecraft Java 版 1.20.1 · Forge 47.3.0+ · Java 17</strong></p>
+  <p>把 <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded/releases/download/v0.5.3/vanillamapplus-0.5.3.jar" download>vanillamapplus-0.5.3.jar</a> 丢进 <code>mods</code> 文件夹就行。文件名还叫 VanillaMapPlus，没下错。</p>
+  <p>联机的话，服务端和每个人的客户端都要装同一版。普通联机不用装 FTB Teams。</p>
+  <div class="vme-note"><strong>想和朋友共用一张图，记得先复制。</strong> 两个人就算站在一起，各自开一张空地图，拿到的地图编号也可能不一样。看着是同一个地方，分享标点的时候就对不上了。</div>
+  <p>临时标的点默认只有自己能看见。要分享给队友，得在两边都装上 FTB Teams、FTB Library 和 Architectury API，服务端开启队伍联动。组好队以后按 <kbd>M</kbd> 标个点，点「分享队伍」。队友要在同一个维度，身上带着那张地图的副本。</p>
+  <p>现在还是 0.5.3 Beta，老存档记得先备份。「对局域网开放」我还没测完。碰到 bug 的话可以去 <a href="https://github.com/FrostLeafKEE/VanillaMapExpanded/issues" target="_blank" rel="noopener">GitHub 提个 issue</a>，说一下怎么触发的，能附上日志就更好了。</p>
+  <div class="vme-end">模组作者 FrostLeafKEE · LGPL-3.0-only<br>宣传片的方块转场和纸纹改编自 <a href="https://github.com/qianqiucn/Chiakis-video-skill/releases/tag/library" target="_blank" rel="noopener">Chiaki 素材库</a>（mg/028、texture/114），经调色、取帧和变速处理，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可。</div>
 </div>
 {% endraw %}
