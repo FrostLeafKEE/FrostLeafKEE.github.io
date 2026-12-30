@@ -1,0 +1,57 @@
+/* The map journal is scoped to this article, including PJAX transitions. */
+.vme-journal{--ink:#123f3b;--gold:#ffcd54;--mint:#9be7ce;--soft:#edf6f1;--edge:#c8dfd4;color:#243f3b;font-size:16px;line-height:1.9;padding-bottom:14px}
+.vme-journal *{box-sizing:border-box}
+.vme-journal .vme-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;margin:0 0 14px;background:#0c3436;color:white}
+.vme-cover .vme-scene{display:block;position:relative;background:#192e3d}
+.vme-scene img{width:100%;object-fit:cover}
+.vme-cover .vme-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#082d30 0%,transparent 42%),linear-gradient(90deg,#061e2b80,transparent 60%);pointer-events:none}
+.vme-cover .vme-edition{position:absolute;top:18px;left:20px;color:white;display:flex;align-items:center;gap:10px;font:bold 12px/1.3 Consolas,monospace;letter-spacing:1.3px;text-shadow:0 1px 4px #142939}
+.vme-edition:before{content:'';display:block;background:var(--gold);width:26px;height:4px}
+.vme-journal .vme-identity{display:flex;gap:16px;align-items:center;position:relative;margin-top:-10%;padding:0 5% 4%}
+.vme-identity .vme-icon{aspect-ratio:1;width:14%;flex:none;background:url(/img/vanilla-map-expanded/icon.png) no-repeat center/cover;border:2px solid #fff3cf;border-radius:20%}
+.vme-journal .vme-name{font:800 clamp(22px,4.6vw,42px)/1.1 Arial,sans-serif;letter-spacing:-.045em;color:#fff8dc}
+.vme-name span{color:var(--gold)}
+.vme-journal .vme-meta{color:var(--mint);font:600 13px/1.65 Consolas,monospace;margin-top:7px}
+.vme-journal .vme-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 28px}
+.vme-journal .vme-actions a{display:inline-flex;justify-content:center;align-items:center;gap:6px;line-height:1.6;background:var(--soft);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;font-size:15px}
+.vme-journal .vme-actions .vme-primary{background:var(--ink);color:white}
+.vme-primary b{color:var(--gold);font-size:18px}
+.vme-journal .vme-actions a:hover{background:#175a50;color:white;text-decoration:none}
+.vme-journal a:focus-visible{outline:3px solid #c28525;outline-offset:3px}
+.vme-journal a{color:#096358;text-decoration:underline;text-underline-offset:3px}
+.vme-journal p{line-height:1.95;margin:14px 0}
+.vme-journal strong{color:var(--ink)}
+.vme-journal h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(20px,3vw,25px);color:var(--ink);line-height:1.45;margin:36px 0 12px}
+.vme-journal h2:after{content:'';flex:1;min-width:12px;border-top:2px dotted #bbd6cb}
+.vme-journal h2 i{display:grid;place-items:center;font:bold 15px/1 Consolas,monospace;width:35px;height:35px;border-radius:50% 50% 50% 8px;background:var(--ink);color:var(--gold)}
+.vme-journal kbd{font:700 .93em/1.7 Consolas,monospace;display:inline-block;vertical-align:baseline;text-align:center;min-width:1.8em;padding:0 6px;background:#fffaf0;border:1px solid #d6c19a;border-bottom-width:3px;border-radius:5px;color:#503f25}
+.vme-journal figure{padding:0;margin:18px 0 22px;overflow:hidden;border-radius:10px;background:var(--soft)}
+.vme-journal figure a{display:block}
+.vme-journal figure img,.vme-journal video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.vme-journal figcaption{color:#355b51;padding:10px 14px;font-size:14px;line-height:1.65}
+.vme-journal figcaption b{color:#11655b;margin-right:8px}
+.vme-journal .vme-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.vme-journal .vme-pair figure{margin:0}
+.vme-journal .vme-note{background:#fff7e1;border-left:4px solid #e7ab34;border-radius:0 8px 8px 0;padding:14px 18px;font-size:15px;line-height:1.85;margin:20px 0}
+.vme-journal .vme-end{border-top:1px solid var(--edge);padding-top:16px;font-size:13px;line-height:1.8;color:#536967}
+@media(max-width:640px){
+.vme-journal{font-size:15px}
+.vme-journal .vme-identity{padding:0 5% 5%;gap:10px}
+.vme-journal .vme-name{font-size:clamp(18px,5.1vw,28px)}
+.vme-journal .vme-meta{font-size:11px;margin-top:4px}
+.vme-cover .vme-edition{top:12px;left:12px;font-size:10px}
+.vme-journal h2{gap:8px;font-size:19px}
+.vme-journal h2 i{height:29px;width:29px;font-size:13px}
+.vme-journal .vme-pair{grid-template-columns:1fr}
+.vme-journal .vme-actions a{padding:9px 11px;font-size:14px;flex:1 0 auto}
+}
+
+.vme-journal .vme-actions a{text-decoration:none}
+@media(max-width:640px){
+  .vme-journal .vme-actions{display:grid;grid-template-columns:1fr 1fr}
+  .vme-journal .vme-primary{grid-column:1/-1}
+}
+@media(max-width:1250px){
+  body:has(.vme-journal) #live2d-widget,body:has(.vme-journal) #live2dcanvas{display:none!important}
+}
+body:has(.vme-journal video:playing) #live2d-widget{visibility:hidden}
